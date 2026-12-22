@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>NOVA Browser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#" id="homeButton"><span class="logo">✦</span><span>NOVA</span></a>
+      <form id="toolbarForm" class="addressbar">
+        <span>⌕</span><input id="toolbarAddress" autocomplete="off" placeholder="Поиск или адрес сайта">
+        <button aria-label="Перейти">➜</button>
+      </form>
+      <button class="icon-btn" id="historyButton" title="История">◷</button>
+      <button class="icon-btn" id="settingsButton" title="Настройки">⚙</button>
+      <button class="account-btn" id="accountButton">Аккаунт</button>
+    </header>
+
+    <main>
+      <section id="homeView" class="view">
+        <div class="hero">
+          <div class="hero-logo">✦</div>
+          <p class="eyebrow">ТВОЁ ПРОСТРАНСТВО В ИНТЕРНЕТЕ</p>
+          <h1>NOVA <span>Browser</span></h1>
+          <p class="sub">Быстро. Просто. По-твоему.</p>
+          <form id="searchForm" class="searchbox">
+            <span>⌕</span><input id="addressInput" autocomplete="off" placeholder="Что будем искать?" aria-label="Поиск или адрес">
+            <button type="submit">Найти</button>
+          </form>
+          <div class="quick-links">
+            <button data-url="https://www.google.com">Google</button>
+            <button data-url="https://www.youtube.com">YouTube</button>
+            <button data-url="https://www.wikipedia.org">Wikipedia</button>
+            <button data-url="https://github.com">GitHub</button>
+          </div>
+        </div>
+        <section class="panel recent-panel">
+          <div class="section-head"><h2>Недавнее</h2><button class="text-btn" id="clearHomeHistory">Очистить</button></div>
+          <div id="recentList" class="recent-list"><p class="muted">История пока пуста</p></div>
+        </section>
+      </section>
+
+      <section id="historyView" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">ТВОЯ АКТИВНОСТЬ</p><h1>История</h1></div><button class="danger-btn" id="clearHistory">Очистить историю</button></div>
+        <div class="panel"><div id="historyList" class="history-list"><p class="muted">История пока пуста</p></div></div>
+      </section>
+
+      <section id="settingsView" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">НАСТРОЙ ПОД СЕБЯ</p><h1>Кастомизация</h1></div></div>
+        <div class="settings-grid">
+          <div class="panel setting-card">
+            <h2>Цвет оформления</h2><p class="muted">Выбери акцентный цвет NOVA.</p>
+            <div class="swatches">
+              <button class="swatch" data-accent="#8b7cff" style="--swatch:#8b7cff" aria-label="Фиолетовый"></button>
+              <button class="swatch" data-accent="#39b8ff" style="--swatch:#39b8ff" aria-label="Голубой"></button>
+              <button class="swatch" data-accent="#31d6a2" style="--swatch:#31d6a2" aria-label="Зелёный"></button>
+              <button class="swatch" data-accent="#ff6fae" style="--swatch:#ff6fae" aria-label="Розовый"></button>
+              <button class="swatch" data-accent="#ffad55" style="--swatch:#ffad55" aria-label="Оранжевый"></button>
+            </div>
+          </div>
+          <div class="panel setting-card">
+            <h2>Фон</h2><p class="muted">Выбери настроение интерфейса.</p>
+            <div class="theme-options">
+              <button data-theme="dark" class="theme-choice">Midnight</button>
+              <button data-theme="blue" class="theme-choice">Deep Blue</button>
+              <button data-theme="light" class="theme-choice">Light</button>
+            </div>
+          </div>
+          <div class="panel setting-card">
+            <h2>Аккаунт</h2><p class="muted" id="settingsAccount">Ты не вошёл в аккаунт.</p>
+            <button class="primary-btn" id="settingsAccountButton">Войти / создать аккаунт</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span>✦ NOVA Browser</span><span id="statusText">Готов к работе</span></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="accountModal">
+    <div class="modal">
+      <button class="close-btn" data-close="accountModal">×</button>
+      <div class="modal-logo">✦</div><p class="eyebrow">NOVA ID</p><h2 id="authTitle">Твой аккаунт</h2>
+      <p class="muted" id="authDescription">Создай локальный профиль или войди в существующий на этом устройстве.</p>
+      <div class="tabs"><button class="tab active" data-mode="login">Вход</button><button class="tab" data-mode="register">Регистрация</button></div>
+      <form id="authForm">
+        <label>Имя пользователя<input id="username" minlength="3" maxlength="24" required autocomplete="username" placeholder="Например, nova_user"></label>
+        <label id="passwordLabel">Пароль<input id="password" type="password" minlength="6" required autocomplete="current-password" placeholder="Минимум 6 символов"></label>
+        <button class="primary-btn full" type="submit" id="authSubmit">Войти</button>
+        <p class="form-message" id="authMessage"></p>
+      </form>
+      <p class="tiny-note">Важно: это локальный демонстрационный аккаунт. Он не синхронизируется между устройствами и не является защищённой серверной авторизацией. Не используй настоящий или важный пароль.</p>
+      <button class="text-btn hidden" id="logoutButton">Выйти из аккаунта</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
